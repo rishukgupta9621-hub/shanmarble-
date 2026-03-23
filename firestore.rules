@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin') ||
+          (request.auth.uid == "Ig3o7yZMqeXufvLFzuNpiTf9NZF2") ||
+          (request.auth.token.email == "tsecrishugupta@gmail.com") ||
+          (request.auth.token.email == "rishukgupta9621@gmail.com") ||
+          (request.auth.token.email == "marblexpert25@gmail.com") ||
+          (request.auth.token.phone_number == "+919702260091") ||
+          (request.auth.token.phone_number == "+919621606346") ||
+          (request.auth.token.phone_number == "+918545969971")
+        );
+    }
+
+    match /contactMessages/{messageId} {
+      allow create: if true;
+      allow get: if true;
+      allow list, update, delete: if isAdmin();
+    }
+
+    match /quoteRequests/{requestId} {
+      allow create: if true;
+      allow get: if true;
+      allow list, update, delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow read: if isAdmin() || (isAuthenticated() && request.auth.uid == userId);
+      allow write: if isAdmin();
+    }
+  }
+}

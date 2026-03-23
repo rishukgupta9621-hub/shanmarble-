@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "A message submitted via the contact form.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message", "createdAt"]
+    },
+    "QuoteRequest": {
+      "title": "Quote Request",
+      "description": "A request for a quote submitted via the quote form.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "service": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "service", "details", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user of the application, typically an admin.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/contactMessages/{messageId}": {
+      "schema": "ContactMessage",
+      "description": "Stores contact form submissions."
+    },
+    "/quoteRequests/{requestId}": {
+      "schema": "QuoteRequest",
+      "description": "Stores quote requests."
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Stores user roles and profiles."
+    }
+  }
+}
